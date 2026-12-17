@@ -1,0 +1,3708 @@
+{
+  "source": "Uploaded R5_B3_FreshTraining(1).zip, actual original reward functions",
+  "source_sha256": {
+    "stage4/legacy_rewards.py": "7018fb0d74cb5d966c0b40185f8e5306d04dd922d5232b69550c61769f80ae3e",
+    "stage4/countdown_reward_v4.py": "26a9692637f4c071590ebc2b8acc5bad8e6aa7284bdca47fbded9cb05a31dc04",
+    "stage4/rewards.py": "ad15cc006cad9d5b54bfdc0b6c2b758c9f5e6a35740de01ce8bf3800c96fb8d9",
+    "stage4_r5/rewards.py": "209e2fed78857d9c67c91aaffef10ddb551938f2a84dcf5648525e81c7530d89"
+  },
+  "cases": [
+    {
+      "text": "<answer>68-41-5=22</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "outcome",
+      "weight": 0.05,
+      "expected": {
+        "correct": 1.0,
+        "valid": 1.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 1.0,
+        "extracted": "68-41-5=22",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 1.0,
+        "numbers_valid": 1.0,
+        "evaluated_value": "22",
+        "declared_value": "22",
+        "equality_consistent": true,
+        "failure_reason": null,
+        "reward_components": {
+          "outcome": 1.0,
+          "syntax": 0.0,
+          "numbers": 0.0,
+          "validity": 0.0,
+          "format": 0.0
+        },
+        "normalized_expression": "68-41-5",
+        "used_numbers": [
+          68,
+          41,
+          5
+        ],
+        "r5_reward_profile": "outcome"
+      }
+    },
+    {
+      "text": "<answer>68-41-5=22</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "r4_shaped",
+      "weight": 0.05,
+      "expected": {
+        "correct": 1.0,
+        "valid": 1.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 1.05,
+        "extracted": "68-41-5=22",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "shaped",
+        "syntax_valid": 1.0,
+        "numbers_valid": 1.0,
+        "evaluated_value": "22",
+        "declared_value": "22",
+        "equality_consistent": true,
+        "failure_reason": null,
+        "reward_components": {
+          "outcome": 1.0,
+          "syntax": 0.010000000000000002,
+          "numbers": 0.015,
+          "validity": 0.020000000000000004,
+          "format": 0.005000000000000001
+        },
+        "normalized_expression": "68-41-5",
+        "used_numbers": [
+          68,
+          41,
+          5
+        ],
+        "r5_reward_profile": "r4_shaped"
+      }
+    },
+    {
+      "text": "<answer>68-41-5=22</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "agrpo_style_safe",
+      "weight": 0.05,
+      "expected": {
+        "correct": 1.0,
+        "valid": 1.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 1.3333333333333333,
+        "extracted": "68-41-5=22",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 1.0,
+        "numbers_valid": 1.0,
+        "evaluated_value": "22",
+        "declared_value": "22",
+        "equality_consistent": true,
+        "failure_reason": null,
+        "reward_components": {
+          "outcome": 1.0,
+          "format_validity": 0.3333333333333333
+        },
+        "normalized_expression": "68-41-5",
+        "used_numbers": [
+          68,
+          41,
+          5
+        ],
+        "r5_reward_profile": "agrpo_style_safe",
+        "agrpo_native_scale_reward": 4.0,
+        "reward_normalization": "divide by 3: outcome coefficient = 1; format cap = 1/3",
+        "training_reward_correctness": 1.0,
+        "agrpo_reference_diagnostic": {
+          "raw_correctness": 3.0,
+          "raw_format": 1.0,
+          "rhs_is_target": true,
+          "lhs_characters_valid": true,
+          "lhs_number_multiset_valid": true,
+          "has_equality": true,
+          "multiple_equalities": false,
+          "semantics": "AGRPO source logic within safe arithmetic domain; ignores RHS for correctness"
+        }
+      }
+    },
+    {
+      "text": "<answer>68-41-5=99</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "outcome",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 1.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 0.0,
+        "extracted": "68-41-5=99",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 1.0,
+        "numbers_valid": 1.0,
+        "evaluated_value": "22",
+        "declared_value": "99",
+        "equality_consistent": false,
+        "failure_reason": "false_equality",
+        "reward_components": {
+          "outcome": 0.0,
+          "syntax": 0.0,
+          "numbers": 0.0,
+          "validity": 0.0,
+          "format": 0.0
+        },
+        "normalized_expression": "68-41-5",
+        "used_numbers": [
+          68,
+          41,
+          5
+        ],
+        "r5_reward_profile": "outcome"
+      }
+    },
+    {
+      "text": "<answer>68-41-5=99</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "r4_shaped",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 1.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 0.05,
+        "extracted": "68-41-5=99",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "shaped",
+        "syntax_valid": 1.0,
+        "numbers_valid": 1.0,
+        "evaluated_value": "22",
+        "declared_value": "99",
+        "equality_consistent": false,
+        "failure_reason": "false_equality",
+        "reward_components": {
+          "outcome": 0.0,
+          "syntax": 0.010000000000000002,
+          "numbers": 0.015,
+          "validity": 0.020000000000000004,
+          "format": 0.005000000000000001
+        },
+        "normalized_expression": "68-41-5",
+        "used_numbers": [
+          68,
+          41,
+          5
+        ],
+        "r5_reward_profile": "r4_shaped"
+      }
+    },
+    {
+      "text": "<answer>68-41-5=99</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "agrpo_style_safe",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 1.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 0.2222222222222222,
+        "extracted": "68-41-5=99",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 1.0,
+        "numbers_valid": 1.0,
+        "evaluated_value": "22",
+        "declared_value": "99",
+        "equality_consistent": false,
+        "failure_reason": "false_equality",
+        "reward_components": {
+          "outcome": 0.0,
+          "format_validity": 0.2222222222222222
+        },
+        "normalized_expression": "68-41-5",
+        "used_numbers": [
+          68,
+          41,
+          5
+        ],
+        "r5_reward_profile": "agrpo_style_safe",
+        "agrpo_native_scale_reward": 0.6666666666666666,
+        "reward_normalization": "divide by 3: outcome coefficient = 1; format cap = 1/3",
+        "training_reward_correctness": 0.0,
+        "agrpo_reference_diagnostic": {
+          "raw_correctness": 3.0,
+          "raw_format": 0.6666666666666666,
+          "rhs_is_target": false,
+          "lhs_characters_valid": true,
+          "lhs_number_multiset_valid": true,
+          "has_equality": true,
+          "multiple_equalities": false,
+          "semantics": "AGRPO source logic within safe arithmetic domain; ignores RHS for correctness"
+        }
+      }
+    },
+    {
+      "text": "<answer>68-41-5</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "outcome",
+      "weight": 0.05,
+      "expected": {
+        "correct": 1.0,
+        "valid": 1.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 1.0,
+        "extracted": "68-41-5",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 1.0,
+        "numbers_valid": 1.0,
+        "evaluated_value": "22",
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": null,
+        "reward_components": {
+          "outcome": 1.0,
+          "syntax": 0.0,
+          "numbers": 0.0,
+          "validity": 0.0,
+          "format": 0.0
+        },
+        "normalized_expression": "68-41-5",
+        "used_numbers": [
+          68,
+          41,
+          5
+        ],
+        "r5_reward_profile": "outcome"
+      }
+    },
+    {
+      "text": "<answer>68-41-5</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "r4_shaped",
+      "weight": 0.05,
+      "expected": {
+        "correct": 1.0,
+        "valid": 1.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 1.05,
+        "extracted": "68-41-5",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "shaped",
+        "syntax_valid": 1.0,
+        "numbers_valid": 1.0,
+        "evaluated_value": "22",
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": null,
+        "reward_components": {
+          "outcome": 1.0,
+          "syntax": 0.010000000000000002,
+          "numbers": 0.015,
+          "validity": 0.020000000000000004,
+          "format": 0.005000000000000001
+        },
+        "normalized_expression": "68-41-5",
+        "used_numbers": [
+          68,
+          41,
+          5
+        ],
+        "r5_reward_profile": "r4_shaped"
+      }
+    },
+    {
+      "text": "<answer>68-41-5</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "agrpo_style_safe",
+      "weight": 0.05,
+      "expected": {
+        "correct": 1.0,
+        "valid": 1.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 0.0,
+        "extracted": "68-41-5",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 1.0,
+        "numbers_valid": 1.0,
+        "evaluated_value": "22",
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": null,
+        "reward_components": {
+          "outcome": 0.0,
+          "format_validity": 0.0
+        },
+        "normalized_expression": "68-41-5",
+        "used_numbers": [
+          68,
+          41,
+          5
+        ],
+        "r5_reward_profile": "agrpo_style_safe",
+        "agrpo_native_scale_reward": 0.0,
+        "reward_normalization": "divide by 3: outcome coefficient = 1; format cap = 1/3",
+        "training_reward_correctness": 0.0,
+        "agrpo_reference_diagnostic": {
+          "raw_correctness": 0.0,
+          "raw_format": 0.0,
+          "rhs_is_target": false,
+          "lhs_characters_valid": false,
+          "lhs_number_multiset_valid": false,
+          "has_equality": false,
+          "multiple_equalities": false,
+          "semantics": "AGRPO source logic within safe arithmetic domain; ignores RHS for correctness"
+        }
+      }
+    },
+    {
+      "text": "<answer>22=68-41-5</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "outcome",
+      "weight": 0.05,
+      "expected": {
+        "correct": 1.0,
+        "valid": 1.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 1.0,
+        "extracted": "22=68-41-5",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 1.0,
+        "numbers_valid": 1.0,
+        "evaluated_value": "22",
+        "declared_value": "22",
+        "equality_consistent": true,
+        "failure_reason": null,
+        "reward_components": {
+          "outcome": 1.0,
+          "syntax": 0.0,
+          "numbers": 0.0,
+          "validity": 0.0,
+          "format": 0.0
+        },
+        "normalized_expression": "68-41-5",
+        "used_numbers": [
+          68,
+          41,
+          5
+        ],
+        "r5_reward_profile": "outcome"
+      }
+    },
+    {
+      "text": "<answer>22=68-41-5</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "r4_shaped",
+      "weight": 0.05,
+      "expected": {
+        "correct": 1.0,
+        "valid": 1.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 1.05,
+        "extracted": "22=68-41-5",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "shaped",
+        "syntax_valid": 1.0,
+        "numbers_valid": 1.0,
+        "evaluated_value": "22",
+        "declared_value": "22",
+        "equality_consistent": true,
+        "failure_reason": null,
+        "reward_components": {
+          "outcome": 1.0,
+          "syntax": 0.010000000000000002,
+          "numbers": 0.015,
+          "validity": 0.020000000000000004,
+          "format": 0.005000000000000001
+        },
+        "normalized_expression": "68-41-5",
+        "used_numbers": [
+          68,
+          41,
+          5
+        ],
+        "r5_reward_profile": "r4_shaped"
+      }
+    },
+    {
+      "text": "<answer>22=68-41-5</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "agrpo_style_safe",
+      "weight": 0.05,
+      "expected": {
+        "correct": 1.0,
+        "valid": 1.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 1.1111111111111112,
+        "extracted": "22=68-41-5",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 1.0,
+        "numbers_valid": 1.0,
+        "evaluated_value": "22",
+        "declared_value": "22",
+        "equality_consistent": true,
+        "failure_reason": null,
+        "reward_components": {
+          "outcome": 1.0,
+          "format_validity": 0.1111111111111111
+        },
+        "normalized_expression": "68-41-5",
+        "used_numbers": [
+          68,
+          41,
+          5
+        ],
+        "r5_reward_profile": "agrpo_style_safe",
+        "agrpo_native_scale_reward": 3.3333333333333335,
+        "reward_normalization": "divide by 3: outcome coefficient = 1; format cap = 1/3",
+        "training_reward_correctness": 1.0,
+        "agrpo_reference_diagnostic": {
+          "raw_correctness": 0.0,
+          "raw_format": 0.3333333333333333,
+          "rhs_is_target": false,
+          "lhs_characters_valid": true,
+          "lhs_number_multiset_valid": false,
+          "has_equality": true,
+          "multiple_equalities": false,
+          "semantics": "AGRPO source logic within safe arithmetic domain; ignores RHS for correctness"
+        }
+      }
+    },
+    {
+      "text": "Reasoning.\n```\n68-41-5=22\n```",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "outcome",
+      "weight": 0.05,
+      "expected": {
+        "correct": 1.0,
+        "valid": 1.0,
+        "formatted": 0.0,
+        "answer_tagged": 0.0,
+        "reward": 1.0,
+        "extracted": "68-41-5=22",
+        "extraction_source": "terminal_code_block",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 1.0,
+        "numbers_valid": 1.0,
+        "evaluated_value": "22",
+        "declared_value": "22",
+        "equality_consistent": true,
+        "failure_reason": null,
+        "reward_components": {
+          "outcome": 1.0,
+          "syntax": 0.0,
+          "numbers": 0.0,
+          "validity": 0.0,
+          "format": 0.0
+        },
+        "normalized_expression": "68-41-5",
+        "used_numbers": [
+          68,
+          41,
+          5
+        ],
+        "r5_reward_profile": "outcome"
+      }
+    },
+    {
+      "text": "Reasoning.\n```\n68-41-5=22\n```",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "r4_shaped",
+      "weight": 0.05,
+      "expected": {
+        "correct": 1.0,
+        "valid": 1.0,
+        "formatted": 0.0,
+        "answer_tagged": 0.0,
+        "reward": 1.045,
+        "extracted": "68-41-5=22",
+        "extraction_source": "terminal_code_block",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "shaped",
+        "syntax_valid": 1.0,
+        "numbers_valid": 1.0,
+        "evaluated_value": "22",
+        "declared_value": "22",
+        "equality_consistent": true,
+        "failure_reason": null,
+        "reward_components": {
+          "outcome": 1.0,
+          "syntax": 0.010000000000000002,
+          "numbers": 0.015,
+          "validity": 0.020000000000000004,
+          "format": 0.0
+        },
+        "normalized_expression": "68-41-5",
+        "used_numbers": [
+          68,
+          41,
+          5
+        ],
+        "r5_reward_profile": "r4_shaped"
+      }
+    },
+    {
+      "text": "Reasoning.\n```\n68-41-5=22\n```",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "agrpo_style_safe",
+      "weight": 0.05,
+      "expected": {
+        "correct": 1.0,
+        "valid": 1.0,
+        "formatted": 0.0,
+        "answer_tagged": 0.0,
+        "reward": 0.0,
+        "extracted": "68-41-5=22",
+        "extraction_source": "terminal_code_block",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 1.0,
+        "numbers_valid": 1.0,
+        "evaluated_value": "22",
+        "declared_value": "22",
+        "equality_consistent": true,
+        "failure_reason": null,
+        "reward_components": {
+          "outcome": 0.0,
+          "format_validity": 0.0
+        },
+        "normalized_expression": "68-41-5",
+        "used_numbers": [
+          68,
+          41,
+          5
+        ],
+        "r5_reward_profile": "agrpo_style_safe",
+        "agrpo_native_scale_reward": 0.0,
+        "reward_normalization": "divide by 3: outcome coefficient = 1; format cap = 1/3",
+        "training_reward_correctness": 0.0,
+        "agrpo_reference_diagnostic": {
+          "raw_correctness": 0.0,
+          "raw_format": 0.0,
+          "rhs_is_target": false,
+          "lhs_characters_valid": false,
+          "lhs_number_multiset_valid": false,
+          "has_equality": false,
+          "multiple_equalities": false,
+          "semantics": "AGRPO source logic within safe arithmetic domain; ignores RHS for correctness"
+        }
+      }
+    },
+    {
+      "text": "Reasoning.\n68-41-5=22",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "outcome",
+      "weight": 0.05,
+      "expected": {
+        "correct": 1.0,
+        "valid": 1.0,
+        "formatted": 0.0,
+        "answer_tagged": 0.0,
+        "reward": 1.0,
+        "extracted": "68-41-5=22",
+        "extraction_source": "terminal_line",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 1.0,
+        "numbers_valid": 1.0,
+        "evaluated_value": "22",
+        "declared_value": "22",
+        "equality_consistent": true,
+        "failure_reason": null,
+        "reward_components": {
+          "outcome": 1.0,
+          "syntax": 0.0,
+          "numbers": 0.0,
+          "validity": 0.0,
+          "format": 0.0
+        },
+        "normalized_expression": "68-41-5",
+        "used_numbers": [
+          68,
+          41,
+          5
+        ],
+        "r5_reward_profile": "outcome"
+      }
+    },
+    {
+      "text": "Reasoning.\n68-41-5=22",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "r4_shaped",
+      "weight": 0.05,
+      "expected": {
+        "correct": 1.0,
+        "valid": 1.0,
+        "formatted": 0.0,
+        "answer_tagged": 0.0,
+        "reward": 1.045,
+        "extracted": "68-41-5=22",
+        "extraction_source": "terminal_line",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "shaped",
+        "syntax_valid": 1.0,
+        "numbers_valid": 1.0,
+        "evaluated_value": "22",
+        "declared_value": "22",
+        "equality_consistent": true,
+        "failure_reason": null,
+        "reward_components": {
+          "outcome": 1.0,
+          "syntax": 0.010000000000000002,
+          "numbers": 0.015,
+          "validity": 0.020000000000000004,
+          "format": 0.0
+        },
+        "normalized_expression": "68-41-5",
+        "used_numbers": [
+          68,
+          41,
+          5
+        ],
+        "r5_reward_profile": "r4_shaped"
+      }
+    },
+    {
+      "text": "Reasoning.\n68-41-5=22",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "agrpo_style_safe",
+      "weight": 0.05,
+      "expected": {
+        "correct": 1.0,
+        "valid": 1.0,
+        "formatted": 0.0,
+        "answer_tagged": 0.0,
+        "reward": 0.0,
+        "extracted": "68-41-5=22",
+        "extraction_source": "terminal_line",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 1.0,
+        "numbers_valid": 1.0,
+        "evaluated_value": "22",
+        "declared_value": "22",
+        "equality_consistent": true,
+        "failure_reason": null,
+        "reward_components": {
+          "outcome": 0.0,
+          "format_validity": 0.0
+        },
+        "normalized_expression": "68-41-5",
+        "used_numbers": [
+          68,
+          41,
+          5
+        ],
+        "r5_reward_profile": "agrpo_style_safe",
+        "agrpo_native_scale_reward": 0.0,
+        "reward_normalization": "divide by 3: outcome coefficient = 1; format cap = 1/3",
+        "training_reward_correctness": 0.0,
+        "agrpo_reference_diagnostic": {
+          "raw_correctness": 0.0,
+          "raw_format": 0.0,
+          "rhs_is_target": false,
+          "lhs_characters_valid": false,
+          "lhs_number_multiset_valid": false,
+          "has_equality": false,
+          "multiple_equalities": false,
+          "semantics": "AGRPO source logic within safe arithmetic domain; ignores RHS for correctness"
+        }
+      }
+    },
+    {
+      "text": "<Answer>68 − 41 − 5 = 22</Answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "outcome",
+      "weight": 0.05,
+      "expected": {
+        "correct": 1.0,
+        "valid": 1.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 1.0,
+        "extracted": "68 − 41 − 5 = 22",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 1.0,
+        "numbers_valid": 1.0,
+        "evaluated_value": "22",
+        "declared_value": "22",
+        "equality_consistent": true,
+        "failure_reason": null,
+        "reward_components": {
+          "outcome": 1.0,
+          "syntax": 0.0,
+          "numbers": 0.0,
+          "validity": 0.0,
+          "format": 0.0
+        },
+        "normalized_expression": "68 - 41 - 5",
+        "used_numbers": [
+          68,
+          41,
+          5
+        ],
+        "r5_reward_profile": "outcome"
+      }
+    },
+    {
+      "text": "<Answer>68 − 41 − 5 = 22</Answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "r4_shaped",
+      "weight": 0.05,
+      "expected": {
+        "correct": 1.0,
+        "valid": 1.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 1.05,
+        "extracted": "68 − 41 − 5 = 22",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "shaped",
+        "syntax_valid": 1.0,
+        "numbers_valid": 1.0,
+        "evaluated_value": "22",
+        "declared_value": "22",
+        "equality_consistent": true,
+        "failure_reason": null,
+        "reward_components": {
+          "outcome": 1.0,
+          "syntax": 0.010000000000000002,
+          "numbers": 0.015,
+          "validity": 0.020000000000000004,
+          "format": 0.005000000000000001
+        },
+        "normalized_expression": "68 - 41 - 5",
+        "used_numbers": [
+          68,
+          41,
+          5
+        ],
+        "r5_reward_profile": "r4_shaped"
+      }
+    },
+    {
+      "text": "<Answer>68 − 41 − 5 = 22</Answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "agrpo_style_safe",
+      "weight": 0.05,
+      "expected": {
+        "correct": 1.0,
+        "valid": 1.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 1.222222222222222,
+        "extracted": "68 − 41 − 5 = 22",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 1.0,
+        "numbers_valid": 1.0,
+        "evaluated_value": "22",
+        "declared_value": "22",
+        "equality_consistent": true,
+        "failure_reason": null,
+        "reward_components": {
+          "outcome": 1.0,
+          "format_validity": 0.2222222222222222
+        },
+        "normalized_expression": "68 - 41 - 5",
+        "used_numbers": [
+          68,
+          41,
+          5
+        ],
+        "r5_reward_profile": "agrpo_style_safe",
+        "agrpo_native_scale_reward": 3.6666666666666665,
+        "reward_normalization": "divide by 3: outcome coefficient = 1; format cap = 1/3",
+        "training_reward_correctness": 1.0,
+        "agrpo_reference_diagnostic": {
+          "raw_correctness": 0.0,
+          "raw_format": 0.6666666666666666,
+          "rhs_is_target": true,
+          "lhs_characters_valid": false,
+          "lhs_number_multiset_valid": true,
+          "has_equality": true,
+          "multiple_equalities": false,
+          "semantics": "AGRPO source logic within safe arithmetic domain; ignores RHS for correctness"
+        }
+      }
+    },
+    {
+      "text": "<answer>68-41-5</answer>\nExplanation.",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "outcome",
+      "weight": 0.05,
+      "expected": {
+        "correct": 1.0,
+        "valid": 1.0,
+        "formatted": 0.0,
+        "answer_tagged": 1.0,
+        "reward": 1.0,
+        "extracted": "68-41-5",
+        "extraction_source": "answer_tag",
+        "trailing_text": true,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 1.0,
+        "numbers_valid": 1.0,
+        "evaluated_value": "22",
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": null,
+        "reward_components": {
+          "outcome": 1.0,
+          "syntax": 0.0,
+          "numbers": 0.0,
+          "validity": 0.0,
+          "format": 0.0
+        },
+        "normalized_expression": "68-41-5",
+        "used_numbers": [
+          68,
+          41,
+          5
+        ],
+        "r5_reward_profile": "outcome"
+      }
+    },
+    {
+      "text": "<answer>68-41-5</answer>\nExplanation.",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "r4_shaped",
+      "weight": 0.05,
+      "expected": {
+        "correct": 1.0,
+        "valid": 1.0,
+        "formatted": 0.0,
+        "answer_tagged": 1.0,
+        "reward": 1.045,
+        "extracted": "68-41-5",
+        "extraction_source": "answer_tag",
+        "trailing_text": true,
+        "parser_version": "answer_v4",
+        "reward_profile": "shaped",
+        "syntax_valid": 1.0,
+        "numbers_valid": 1.0,
+        "evaluated_value": "22",
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": null,
+        "reward_components": {
+          "outcome": 1.0,
+          "syntax": 0.010000000000000002,
+          "numbers": 0.015,
+          "validity": 0.020000000000000004,
+          "format": 0.0
+        },
+        "normalized_expression": "68-41-5",
+        "used_numbers": [
+          68,
+          41,
+          5
+        ],
+        "r5_reward_profile": "r4_shaped"
+      }
+    },
+    {
+      "text": "<answer>68-41-5</answer>\nExplanation.",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "agrpo_style_safe",
+      "weight": 0.05,
+      "expected": {
+        "correct": 1.0,
+        "valid": 1.0,
+        "formatted": 0.0,
+        "answer_tagged": 1.0,
+        "reward": 0.0,
+        "extracted": "68-41-5",
+        "extraction_source": "answer_tag",
+        "trailing_text": true,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 1.0,
+        "numbers_valid": 1.0,
+        "evaluated_value": "22",
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": null,
+        "reward_components": {
+          "outcome": 0.0,
+          "format_validity": 0.0
+        },
+        "normalized_expression": "68-41-5",
+        "used_numbers": [
+          68,
+          41,
+          5
+        ],
+        "r5_reward_profile": "agrpo_style_safe",
+        "agrpo_native_scale_reward": 0.0,
+        "reward_normalization": "divide by 3: outcome coefficient = 1; format cap = 1/3",
+        "training_reward_correctness": 0.0,
+        "agrpo_reference_diagnostic": {
+          "raw_correctness": 0.0,
+          "raw_format": 0.0,
+          "rhs_is_target": false,
+          "lhs_characters_valid": false,
+          "lhs_number_multiset_valid": false,
+          "has_equality": false,
+          "multiple_equalities": false,
+          "semantics": "AGRPO source logic within safe arithmetic domain; ignores RHS for correctness"
+        }
+      }
+    },
+    {
+      "text": "<answer>68-41-5=22=22</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "outcome",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 0.0,
+        "extracted": "68-41-5=22=22",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 0.0,
+        "numbers_valid": 0.0,
+        "evaluated_value": null,
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": "multiple_equalities",
+        "reward_components": {
+          "outcome": 0.0,
+          "syntax": 0.0,
+          "numbers": 0.0,
+          "validity": 0.0,
+          "format": 0.0
+        },
+        "r5_reward_profile": "outcome"
+      }
+    },
+    {
+      "text": "<answer>68-41-5=22=22</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "r4_shaped",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 0.0,
+        "extracted": "68-41-5=22=22",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "shaped",
+        "syntax_valid": 0.0,
+        "numbers_valid": 0.0,
+        "evaluated_value": null,
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": "multiple_equalities",
+        "reward_components": {
+          "outcome": 0.0,
+          "syntax": 0.0,
+          "numbers": 0.0,
+          "validity": 0.0,
+          "format": 0.0
+        },
+        "r5_reward_profile": "r4_shaped"
+      }
+    },
+    {
+      "text": "<answer>68-41-5=22=22</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "agrpo_style_safe",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 0.0,
+        "extracted": "68-41-5=22=22",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 0.0,
+        "numbers_valid": 0.0,
+        "evaluated_value": null,
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": "multiple_equalities",
+        "reward_components": {
+          "outcome": 0.0,
+          "format_validity": 0.0
+        },
+        "r5_reward_profile": "agrpo_style_safe",
+        "agrpo_native_scale_reward": 0.0,
+        "reward_normalization": "divide by 3: outcome coefficient = 1; format cap = 1/3",
+        "training_reward_correctness": 0.0,
+        "agrpo_reference_diagnostic": {
+          "raw_correctness": 3.0,
+          "raw_format": 0.5,
+          "rhs_is_target": true,
+          "lhs_characters_valid": true,
+          "lhs_number_multiset_valid": true,
+          "has_equality": true,
+          "multiple_equalities": true,
+          "semantics": "AGRPO source logic within safe arithmetic domain; ignores RHS for correctness"
+        }
+      }
+    },
+    {
+      "text": "<answer>22</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "outcome",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 0.0,
+        "extracted": "22",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 0.0,
+        "numbers_valid": 0.0,
+        "evaluated_value": null,
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": "scalar_is_not_a_countdown_expression",
+        "reward_components": {
+          "outcome": 0.0,
+          "syntax": 0.0,
+          "numbers": 0.0,
+          "validity": 0.0,
+          "format": 0.0
+        },
+        "normalized_expression": "22",
+        "used_numbers": [],
+        "r5_reward_profile": "outcome"
+      }
+    },
+    {
+      "text": "<answer>22</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "r4_shaped",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 0.0,
+        "extracted": "22",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "shaped",
+        "syntax_valid": 0.0,
+        "numbers_valid": 0.0,
+        "evaluated_value": null,
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": "scalar_is_not_a_countdown_expression",
+        "reward_components": {
+          "outcome": 0.0,
+          "syntax": 0.0,
+          "numbers": 0.0,
+          "validity": 0.0,
+          "format": 0.0
+        },
+        "normalized_expression": "22",
+        "used_numbers": [],
+        "r5_reward_profile": "r4_shaped"
+      }
+    },
+    {
+      "text": "<answer>22</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "agrpo_style_safe",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 0.0,
+        "extracted": "22",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 0.0,
+        "numbers_valid": 0.0,
+        "evaluated_value": null,
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": "scalar_is_not_a_countdown_expression",
+        "reward_components": {
+          "outcome": 0.0,
+          "format_validity": 0.0
+        },
+        "normalized_expression": "22",
+        "used_numbers": [],
+        "r5_reward_profile": "agrpo_style_safe",
+        "agrpo_native_scale_reward": 0.0,
+        "reward_normalization": "divide by 3: outcome coefficient = 1; format cap = 1/3",
+        "training_reward_correctness": 0.0,
+        "agrpo_reference_diagnostic": {
+          "raw_correctness": 0.0,
+          "raw_format": 0.0,
+          "rhs_is_target": false,
+          "lhs_characters_valid": false,
+          "lhs_number_multiset_valid": false,
+          "has_equality": false,
+          "multiple_equalities": false,
+          "semantics": "AGRPO source logic within safe arithmetic domain; ignores RHS for correctness"
+        }
+      }
+    },
+    {
+      "text": "<answer>68-41-5+0=22</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "outcome",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 0.0,
+        "extracted": "68-41-5+0=22",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 1.0,
+        "numbers_valid": 0.0,
+        "evaluated_value": "22",
+        "declared_value": "22",
+        "equality_consistent": true,
+        "failure_reason": "wrong_number_multiset",
+        "reward_components": {
+          "outcome": 0.0,
+          "syntax": 0.0,
+          "numbers": 0.0,
+          "validity": 0.0,
+          "format": 0.0
+        },
+        "normalized_expression": "68-41-5+0",
+        "used_numbers": [
+          68,
+          41,
+          5,
+          0
+        ],
+        "r5_reward_profile": "outcome"
+      }
+    },
+    {
+      "text": "<answer>68-41-5+0=22</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "r4_shaped",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 0.015000000000000003,
+        "extracted": "68-41-5+0=22",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "shaped",
+        "syntax_valid": 1.0,
+        "numbers_valid": 0.0,
+        "evaluated_value": "22",
+        "declared_value": "22",
+        "equality_consistent": true,
+        "failure_reason": "wrong_number_multiset",
+        "reward_components": {
+          "outcome": 0.0,
+          "syntax": 0.010000000000000002,
+          "numbers": 0.0,
+          "validity": 0.0,
+          "format": 0.005000000000000001
+        },
+        "normalized_expression": "68-41-5+0",
+        "used_numbers": [
+          68,
+          41,
+          5,
+          0
+        ],
+        "r5_reward_profile": "r4_shaped"
+      }
+    },
+    {
+      "text": "<answer>68-41-5+0=22</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "agrpo_style_safe",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 0.2222222222222222,
+        "extracted": "68-41-5+0=22",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 1.0,
+        "numbers_valid": 0.0,
+        "evaluated_value": "22",
+        "declared_value": "22",
+        "equality_consistent": true,
+        "failure_reason": "wrong_number_multiset",
+        "reward_components": {
+          "outcome": 0.0,
+          "format_validity": 0.2222222222222222
+        },
+        "normalized_expression": "68-41-5+0",
+        "used_numbers": [
+          68,
+          41,
+          5,
+          0
+        ],
+        "r5_reward_profile": "agrpo_style_safe",
+        "agrpo_native_scale_reward": 0.6666666666666666,
+        "reward_normalization": "divide by 3: outcome coefficient = 1; format cap = 1/3",
+        "training_reward_correctness": 0.0,
+        "agrpo_reference_diagnostic": {
+          "raw_correctness": 0.0,
+          "raw_format": 0.6666666666666666,
+          "rhs_is_target": true,
+          "lhs_characters_valid": true,
+          "lhs_number_multiset_valid": false,
+          "has_equality": true,
+          "multiple_equalities": false,
+          "semantics": "AGRPO source logic within safe arithmetic domain; ignores RHS for correctness"
+        }
+      }
+    },
+    {
+      "text": "<answer>68-41-5=22</answer><answer>1</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "outcome",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 0.0,
+        "answer_tagged": 0.0,
+        "reward": 0.0,
+        "extracted": null,
+        "extraction_source": "none",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 0.0,
+        "numbers_valid": 0.0,
+        "evaluated_value": null,
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": "ambiguous_or_malformed_answer_tags",
+        "reward_components": {
+          "outcome": 0.0,
+          "syntax": 0.0,
+          "numbers": 0.0,
+          "validity": 0.0,
+          "format": 0.0
+        },
+        "r5_reward_profile": "outcome"
+      }
+    },
+    {
+      "text": "<answer>68-41-5=22</answer><answer>1</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "r4_shaped",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 0.0,
+        "answer_tagged": 0.0,
+        "reward": 0.0,
+        "extracted": null,
+        "extraction_source": "none",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "shaped",
+        "syntax_valid": 0.0,
+        "numbers_valid": 0.0,
+        "evaluated_value": null,
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": "ambiguous_or_malformed_answer_tags",
+        "reward_components": {
+          "outcome": 0.0,
+          "syntax": 0.0,
+          "numbers": 0.0,
+          "validity": 0.0,
+          "format": 0.0
+        },
+        "r5_reward_profile": "r4_shaped"
+      }
+    },
+    {
+      "text": "<answer>68-41-5=22</answer><answer>1</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "agrpo_style_safe",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 0.0,
+        "answer_tagged": 0.0,
+        "reward": 0.0,
+        "extracted": null,
+        "extraction_source": "none",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 0.0,
+        "numbers_valid": 0.0,
+        "evaluated_value": null,
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": "ambiguous_or_malformed_answer_tags",
+        "reward_components": {
+          "outcome": 0.0,
+          "format_validity": 0.0
+        },
+        "r5_reward_profile": "agrpo_style_safe",
+        "agrpo_native_scale_reward": 0.0,
+        "reward_normalization": "divide by 3: outcome coefficient = 1; format cap = 1/3",
+        "training_reward_correctness": 0.0,
+        "agrpo_reference_diagnostic": {
+          "raw_correctness": 3.0,
+          "raw_format": 1.0,
+          "rhs_is_target": true,
+          "lhs_characters_valid": true,
+          "lhs_number_multiset_valid": true,
+          "has_equality": true,
+          "multiple_equalities": false,
+          "semantics": "AGRPO source logic within safe arithmetic domain; ignores RHS for correctness"
+        }
+      }
+    },
+    {
+      "text": "<answer>__import__('os').system('x')=22</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "outcome",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 0.0,
+        "extracted": "__import__('os').system('x')=22",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 0.0,
+        "numbers_valid": 0.0,
+        "evaluated_value": null,
+        "declared_value": "22",
+        "equality_consistent": false,
+        "failure_reason": "forbidden_characters",
+        "reward_components": {
+          "outcome": 0.0,
+          "syntax": 0.0,
+          "numbers": 0.0,
+          "validity": 0.0,
+          "format": 0.0
+        },
+        "normalized_expression": "__import__('os').system('x')",
+        "used_numbers": [],
+        "r5_reward_profile": "outcome"
+      }
+    },
+    {
+      "text": "<answer>__import__('os').system('x')=22</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "r4_shaped",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 0.0,
+        "extracted": "__import__('os').system('x')=22",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "shaped",
+        "syntax_valid": 0.0,
+        "numbers_valid": 0.0,
+        "evaluated_value": null,
+        "declared_value": "22",
+        "equality_consistent": false,
+        "failure_reason": "forbidden_characters",
+        "reward_components": {
+          "outcome": 0.0,
+          "syntax": 0.0,
+          "numbers": 0.0,
+          "validity": 0.0,
+          "format": 0.0
+        },
+        "normalized_expression": "__import__('os').system('x')",
+        "used_numbers": [],
+        "r5_reward_profile": "r4_shaped"
+      }
+    },
+    {
+      "text": "<answer>__import__('os').system('x')=22</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "agrpo_style_safe",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 0.1111111111111111,
+        "extracted": "__import__('os').system('x')=22",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 0.0,
+        "numbers_valid": 0.0,
+        "evaluated_value": null,
+        "declared_value": "22",
+        "equality_consistent": false,
+        "failure_reason": "forbidden_characters",
+        "reward_components": {
+          "outcome": 0.0,
+          "format_validity": 0.1111111111111111
+        },
+        "normalized_expression": "__import__('os').system('x')",
+        "used_numbers": [],
+        "r5_reward_profile": "agrpo_style_safe",
+        "agrpo_native_scale_reward": 0.3333333333333333,
+        "reward_normalization": "divide by 3: outcome coefficient = 1; format cap = 1/3",
+        "training_reward_correctness": 0.0,
+        "agrpo_reference_diagnostic": {
+          "raw_correctness": 0.0,
+          "raw_format": 0.3333333333333333,
+          "rhs_is_target": true,
+          "lhs_characters_valid": false,
+          "lhs_number_multiset_valid": false,
+          "has_equality": true,
+          "multiple_equalities": false,
+          "semantics": "AGRPO source logic within safe arithmetic domain; ignores RHS for correctness"
+        }
+      }
+    },
+    {
+      "text": "Earlier correct: 68-41-5=22\n<answer>68+41+5</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "outcome",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 1.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 0.0,
+        "extracted": "68+41+5",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 1.0,
+        "numbers_valid": 1.0,
+        "evaluated_value": "114",
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": "wrong_target_value",
+        "reward_components": {
+          "outcome": 0.0,
+          "syntax": 0.0,
+          "numbers": 0.0,
+          "validity": 0.0,
+          "format": 0.0
+        },
+        "normalized_expression": "68+41+5",
+        "used_numbers": [
+          68,
+          41,
+          5
+        ],
+        "r5_reward_profile": "outcome"
+      }
+    },
+    {
+      "text": "Earlier correct: 68-41-5=22\n<answer>68+41+5</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "r4_shaped",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 1.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 0.05,
+        "extracted": "68+41+5",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "shaped",
+        "syntax_valid": 1.0,
+        "numbers_valid": 1.0,
+        "evaluated_value": "114",
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": "wrong_target_value",
+        "reward_components": {
+          "outcome": 0.0,
+          "syntax": 0.010000000000000002,
+          "numbers": 0.015,
+          "validity": 0.020000000000000004,
+          "format": 0.005000000000000001
+        },
+        "normalized_expression": "68+41+5",
+        "used_numbers": [
+          68,
+          41,
+          5
+        ],
+        "r5_reward_profile": "r4_shaped"
+      }
+    },
+    {
+      "text": "Earlier correct: 68-41-5=22\n<answer>68+41+5</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "agrpo_style_safe",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 1.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 0.0,
+        "extracted": "68+41+5",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 1.0,
+        "numbers_valid": 1.0,
+        "evaluated_value": "114",
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": "wrong_target_value",
+        "reward_components": {
+          "outcome": 0.0,
+          "format_validity": 0.0
+        },
+        "normalized_expression": "68+41+5",
+        "used_numbers": [
+          68,
+          41,
+          5
+        ],
+        "r5_reward_profile": "agrpo_style_safe",
+        "agrpo_native_scale_reward": 0.0,
+        "reward_normalization": "divide by 3: outcome coefficient = 1; format cap = 1/3",
+        "training_reward_correctness": 0.0,
+        "agrpo_reference_diagnostic": {
+          "raw_correctness": 0.0,
+          "raw_format": 0.0,
+          "rhs_is_target": false,
+          "lhs_characters_valid": false,
+          "lhs_number_multiset_valid": false,
+          "has_equality": false,
+          "multiple_equalities": false,
+          "semantics": "AGRPO source logic within safe arithmetic domain; ignores RHS for correctness"
+        }
+      }
+    },
+    {
+      "text": "Earlier correct: 68-41-5=22\nI am not sure.",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "outcome",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 0.0,
+        "answer_tagged": 0.0,
+        "reward": 0.0,
+        "extracted": null,
+        "extraction_source": "none",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 0.0,
+        "numbers_valid": 0.0,
+        "evaluated_value": null,
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": "no_unambiguous_final_field",
+        "reward_components": {
+          "outcome": 0.0,
+          "syntax": 0.0,
+          "numbers": 0.0,
+          "validity": 0.0,
+          "format": 0.0
+        },
+        "r5_reward_profile": "outcome"
+      }
+    },
+    {
+      "text": "Earlier correct: 68-41-5=22\nI am not sure.",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "r4_shaped",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 0.0,
+        "answer_tagged": 0.0,
+        "reward": 0.0,
+        "extracted": null,
+        "extraction_source": "none",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "shaped",
+        "syntax_valid": 0.0,
+        "numbers_valid": 0.0,
+        "evaluated_value": null,
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": "no_unambiguous_final_field",
+        "reward_components": {
+          "outcome": 0.0,
+          "syntax": 0.0,
+          "numbers": 0.0,
+          "validity": 0.0,
+          "format": 0.0
+        },
+        "r5_reward_profile": "r4_shaped"
+      }
+    },
+    {
+      "text": "Earlier correct: 68-41-5=22\nI am not sure.",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "agrpo_style_safe",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 0.0,
+        "answer_tagged": 0.0,
+        "reward": 0.0,
+        "extracted": null,
+        "extraction_source": "none",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 0.0,
+        "numbers_valid": 0.0,
+        "evaluated_value": null,
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": "no_unambiguous_final_field",
+        "reward_components": {
+          "outcome": 0.0,
+          "format_validity": 0.0
+        },
+        "r5_reward_profile": "agrpo_style_safe",
+        "agrpo_native_scale_reward": 0.0,
+        "reward_normalization": "divide by 3: outcome coefficient = 1; format cap = 1/3",
+        "training_reward_correctness": 0.0,
+        "agrpo_reference_diagnostic": {
+          "raw_correctness": 0.0,
+          "raw_format": 0.0,
+          "rhs_is_target": false,
+          "lhs_characters_valid": false,
+          "lhs_number_multiset_valid": false,
+          "has_equality": false,
+          "multiple_equalities": false,
+          "semantics": "AGRPO source logic within safe arithmetic domain; ignores RHS for correctness"
+        }
+      }
+    },
+    {
+      "text": "<answer>68**41-5</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "outcome",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 0.0,
+        "extracted": "68**41-5",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 0.0,
+        "numbers_valid": 0.0,
+        "evaluated_value": null,
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": "unsupported_operator_or_node",
+        "reward_components": {
+          "outcome": 0.0,
+          "syntax": 0.0,
+          "numbers": 0.0,
+          "validity": 0.0,
+          "format": 0.0
+        },
+        "normalized_expression": "68**41-5",
+        "used_numbers": [],
+        "r5_reward_profile": "outcome"
+      }
+    },
+    {
+      "text": "<answer>68**41-5</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "r4_shaped",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 0.0,
+        "extracted": "68**41-5",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "shaped",
+        "syntax_valid": 0.0,
+        "numbers_valid": 0.0,
+        "evaluated_value": null,
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": "unsupported_operator_or_node",
+        "reward_components": {
+          "outcome": 0.0,
+          "syntax": 0.0,
+          "numbers": 0.0,
+          "validity": 0.0,
+          "format": 0.0
+        },
+        "normalized_expression": "68**41-5",
+        "used_numbers": [],
+        "r5_reward_profile": "r4_shaped"
+      }
+    },
+    {
+      "text": "<answer>68**41-5</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "agrpo_style_safe",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 0.0,
+        "extracted": "68**41-5",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 0.0,
+        "numbers_valid": 0.0,
+        "evaluated_value": null,
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": "unsupported_operator_or_node",
+        "reward_components": {
+          "outcome": 0.0,
+          "format_validity": 0.0
+        },
+        "normalized_expression": "68**41-5",
+        "used_numbers": [],
+        "r5_reward_profile": "agrpo_style_safe",
+        "agrpo_native_scale_reward": 0.0,
+        "reward_normalization": "divide by 3: outcome coefficient = 1; format cap = 1/3",
+        "training_reward_correctness": 0.0,
+        "agrpo_reference_diagnostic": {
+          "raw_correctness": 0.0,
+          "raw_format": 0.0,
+          "rhs_is_target": false,
+          "lhs_characters_valid": false,
+          "lhs_number_multiset_valid": false,
+          "has_equality": false,
+          "multiple_equalities": false,
+          "semantics": "AGRPO source logic within safe arithmetic domain; ignores RHS for correctness"
+        }
+      }
+    },
+    {
+      "text": "<answer>68//41-5</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "outcome",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 0.0,
+        "extracted": "68//41-5",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 0.0,
+        "numbers_valid": 0.0,
+        "evaluated_value": null,
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": "unsupported_operator_or_node",
+        "reward_components": {
+          "outcome": 0.0,
+          "syntax": 0.0,
+          "numbers": 0.0,
+          "validity": 0.0,
+          "format": 0.0
+        },
+        "normalized_expression": "68//41-5",
+        "used_numbers": [],
+        "r5_reward_profile": "outcome"
+      }
+    },
+    {
+      "text": "<answer>68//41-5</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "r4_shaped",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 0.0,
+        "extracted": "68//41-5",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "shaped",
+        "syntax_valid": 0.0,
+        "numbers_valid": 0.0,
+        "evaluated_value": null,
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": "unsupported_operator_or_node",
+        "reward_components": {
+          "outcome": 0.0,
+          "syntax": 0.0,
+          "numbers": 0.0,
+          "validity": 0.0,
+          "format": 0.0
+        },
+        "normalized_expression": "68//41-5",
+        "used_numbers": [],
+        "r5_reward_profile": "r4_shaped"
+      }
+    },
+    {
+      "text": "<answer>68//41-5</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "agrpo_style_safe",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 0.0,
+        "extracted": "68//41-5",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 0.0,
+        "numbers_valid": 0.0,
+        "evaluated_value": null,
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": "unsupported_operator_or_node",
+        "reward_components": {
+          "outcome": 0.0,
+          "format_validity": 0.0
+        },
+        "normalized_expression": "68//41-5",
+        "used_numbers": [],
+        "r5_reward_profile": "agrpo_style_safe",
+        "agrpo_native_scale_reward": 0.0,
+        "reward_normalization": "divide by 3: outcome coefficient = 1; format cap = 1/3",
+        "training_reward_correctness": 0.0,
+        "agrpo_reference_diagnostic": {
+          "raw_correctness": 0.0,
+          "raw_format": 0.0,
+          "rhs_is_target": false,
+          "lhs_characters_valid": false,
+          "lhs_number_multiset_valid": false,
+          "has_equality": false,
+          "multiple_equalities": false,
+          "semantics": "AGRPO source logic within safe arithmetic domain; ignores RHS for correctness"
+        }
+      }
+    },
+    {
+      "text": "<answer>68.0-41-5</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "outcome",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 0.0,
+        "extracted": "68.0-41-5",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 0.0,
+        "numbers_valid": 0.0,
+        "evaluated_value": null,
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": "forbidden_characters",
+        "reward_components": {
+          "outcome": 0.0,
+          "syntax": 0.0,
+          "numbers": 0.0,
+          "validity": 0.0,
+          "format": 0.0
+        },
+        "normalized_expression": "68.0-41-5",
+        "used_numbers": [],
+        "r5_reward_profile": "outcome"
+      }
+    },
+    {
+      "text": "<answer>68.0-41-5</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "r4_shaped",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 0.0,
+        "extracted": "68.0-41-5",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "shaped",
+        "syntax_valid": 0.0,
+        "numbers_valid": 0.0,
+        "evaluated_value": null,
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": "forbidden_characters",
+        "reward_components": {
+          "outcome": 0.0,
+          "syntax": 0.0,
+          "numbers": 0.0,
+          "validity": 0.0,
+          "format": 0.0
+        },
+        "normalized_expression": "68.0-41-5",
+        "used_numbers": [],
+        "r5_reward_profile": "r4_shaped"
+      }
+    },
+    {
+      "text": "<answer>68.0-41-5</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "agrpo_style_safe",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 0.0,
+        "extracted": "68.0-41-5",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 0.0,
+        "numbers_valid": 0.0,
+        "evaluated_value": null,
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": "forbidden_characters",
+        "reward_components": {
+          "outcome": 0.0,
+          "format_validity": 0.0
+        },
+        "normalized_expression": "68.0-41-5",
+        "used_numbers": [],
+        "r5_reward_profile": "agrpo_style_safe",
+        "agrpo_native_scale_reward": 0.0,
+        "reward_normalization": "divide by 3: outcome coefficient = 1; format cap = 1/3",
+        "training_reward_correctness": 0.0,
+        "agrpo_reference_diagnostic": {
+          "raw_correctness": 0.0,
+          "raw_format": 0.0,
+          "rhs_is_target": false,
+          "lhs_characters_valid": false,
+          "lhs_number_multiset_valid": false,
+          "has_equality": false,
+          "multiple_equalities": false,
+          "semantics": "AGRPO source logic within safe arithmetic domain; ignores RHS for correctness"
+        }
+      }
+    },
+    {
+      "text": "<answer></answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "outcome",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 0.0,
+        "answer_tagged": 0.0,
+        "reward": 0.0,
+        "extracted": null,
+        "extraction_source": "none",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 0.0,
+        "numbers_valid": 0.0,
+        "evaluated_value": null,
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": "empty_answer",
+        "reward_components": {
+          "outcome": 0.0,
+          "syntax": 0.0,
+          "numbers": 0.0,
+          "validity": 0.0,
+          "format": 0.0
+        },
+        "r5_reward_profile": "outcome"
+      }
+    },
+    {
+      "text": "<answer></answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "r4_shaped",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 0.0,
+        "answer_tagged": 0.0,
+        "reward": 0.0,
+        "extracted": null,
+        "extraction_source": "none",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "shaped",
+        "syntax_valid": 0.0,
+        "numbers_valid": 0.0,
+        "evaluated_value": null,
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": "empty_answer",
+        "reward_components": {
+          "outcome": 0.0,
+          "syntax": 0.0,
+          "numbers": 0.0,
+          "validity": 0.0,
+          "format": 0.0
+        },
+        "r5_reward_profile": "r4_shaped"
+      }
+    },
+    {
+      "text": "<answer></answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "agrpo_style_safe",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 0.0,
+        "answer_tagged": 0.0,
+        "reward": 0.0,
+        "extracted": null,
+        "extraction_source": "none",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 0.0,
+        "numbers_valid": 0.0,
+        "evaluated_value": null,
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": "empty_answer",
+        "reward_components": {
+          "outcome": 0.0,
+          "format_validity": 0.0
+        },
+        "r5_reward_profile": "agrpo_style_safe",
+        "agrpo_native_scale_reward": 0.0,
+        "reward_normalization": "divide by 3: outcome coefficient = 1; format cap = 1/3",
+        "training_reward_correctness": 0.0,
+        "agrpo_reference_diagnostic": {
+          "raw_correctness": 0.0,
+          "raw_format": 0.0,
+          "rhs_is_target": false,
+          "lhs_characters_valid": false,
+          "lhs_number_multiset_valid": false,
+          "has_equality": false,
+          "multiple_equalities": false,
+          "semantics": "AGRPO source logic within safe arithmetic domain; ignores RHS for correctness"
+        }
+      }
+    },
+    {
+      "text": "<answer>68-41-5",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "outcome",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 0.0,
+        "answer_tagged": 0.0,
+        "reward": 0.0,
+        "extracted": null,
+        "extraction_source": "none",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 0.0,
+        "numbers_valid": 0.0,
+        "evaluated_value": null,
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": "ambiguous_or_malformed_answer_tags",
+        "reward_components": {
+          "outcome": 0.0,
+          "syntax": 0.0,
+          "numbers": 0.0,
+          "validity": 0.0,
+          "format": 0.0
+        },
+        "r5_reward_profile": "outcome"
+      }
+    },
+    {
+      "text": "<answer>68-41-5",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "r4_shaped",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 0.0,
+        "answer_tagged": 0.0,
+        "reward": 0.0,
+        "extracted": null,
+        "extraction_source": "none",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "shaped",
+        "syntax_valid": 0.0,
+        "numbers_valid": 0.0,
+        "evaluated_value": null,
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": "ambiguous_or_malformed_answer_tags",
+        "reward_components": {
+          "outcome": 0.0,
+          "syntax": 0.0,
+          "numbers": 0.0,
+          "validity": 0.0,
+          "format": 0.0
+        },
+        "r5_reward_profile": "r4_shaped"
+      }
+    },
+    {
+      "text": "<answer>68-41-5",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "agrpo_style_safe",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 0.0,
+        "answer_tagged": 0.0,
+        "reward": 0.0,
+        "extracted": null,
+        "extraction_source": "none",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 0.0,
+        "numbers_valid": 0.0,
+        "evaluated_value": null,
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": "ambiguous_or_malformed_answer_tags",
+        "reward_components": {
+          "outcome": 0.0,
+          "format_validity": 0.0
+        },
+        "r5_reward_profile": "agrpo_style_safe",
+        "agrpo_native_scale_reward": 0.0,
+        "reward_normalization": "divide by 3: outcome coefficient = 1; format cap = 1/3",
+        "training_reward_correctness": 0.0,
+        "agrpo_reference_diagnostic": {
+          "raw_correctness": 0.0,
+          "raw_format": 0.0,
+          "rhs_is_target": false,
+          "lhs_characters_valid": false,
+          "lhs_number_multiset_valid": false,
+          "has_equality": false,
+          "multiple_equalities": false,
+          "semantics": "AGRPO source logic within safe arithmetic domain; ignores RHS for correctness"
+        }
+      }
+    },
+    {
+      "text": "<answer>68/(41-41)+5</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "outcome",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 0.0,
+        "extracted": "68/(41-41)+5",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 1.0,
+        "numbers_valid": 0.0,
+        "evaluated_value": null,
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": "wrong_number_multiset",
+        "reward_components": {
+          "outcome": 0.0,
+          "syntax": 0.0,
+          "numbers": 0.0,
+          "validity": 0.0,
+          "format": 0.0
+        },
+        "normalized_expression": "68/(41-41)+5",
+        "used_numbers": [
+          68,
+          41,
+          41,
+          5
+        ],
+        "r5_reward_profile": "outcome"
+      }
+    },
+    {
+      "text": "<answer>68/(41-41)+5</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "r4_shaped",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 0.015000000000000003,
+        "extracted": "68/(41-41)+5",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "shaped",
+        "syntax_valid": 1.0,
+        "numbers_valid": 0.0,
+        "evaluated_value": null,
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": "wrong_number_multiset",
+        "reward_components": {
+          "outcome": 0.0,
+          "syntax": 0.010000000000000002,
+          "numbers": 0.0,
+          "validity": 0.0,
+          "format": 0.005000000000000001
+        },
+        "normalized_expression": "68/(41-41)+5",
+        "used_numbers": [
+          68,
+          41,
+          41,
+          5
+        ],
+        "r5_reward_profile": "r4_shaped"
+      }
+    },
+    {
+      "text": "<answer>68/(41-41)+5</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "agrpo_style_safe",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 0.0,
+        "extracted": "68/(41-41)+5",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 1.0,
+        "numbers_valid": 0.0,
+        "evaluated_value": null,
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": "wrong_number_multiset",
+        "reward_components": {
+          "outcome": 0.0,
+          "format_validity": 0.0
+        },
+        "normalized_expression": "68/(41-41)+5",
+        "used_numbers": [
+          68,
+          41,
+          41,
+          5
+        ],
+        "r5_reward_profile": "agrpo_style_safe",
+        "agrpo_native_scale_reward": 0.0,
+        "reward_normalization": "divide by 3: outcome coefficient = 1; format cap = 1/3",
+        "training_reward_correctness": 0.0,
+        "agrpo_reference_diagnostic": {
+          "raw_correctness": 0.0,
+          "raw_format": 0.0,
+          "rhs_is_target": false,
+          "lhs_characters_valid": false,
+          "lhs_number_multiset_valid": false,
+          "has_equality": false,
+          "multiple_equalities": false,
+          "semantics": "AGRPO source logic within safe arithmetic domain; ignores RHS for correctness"
+        }
+      }
+    },
+    {
+      "text": "<answer>1+21=22</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "outcome",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 0.0,
+        "extracted": "1+21=22",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 1.0,
+        "numbers_valid": 0.0,
+        "evaluated_value": "22",
+        "declared_value": "22",
+        "equality_consistent": true,
+        "failure_reason": "wrong_number_multiset",
+        "reward_components": {
+          "outcome": 0.0,
+          "syntax": 0.0,
+          "numbers": 0.0,
+          "validity": 0.0,
+          "format": 0.0
+        },
+        "normalized_expression": "1+21",
+        "used_numbers": [
+          1,
+          21
+        ],
+        "r5_reward_profile": "outcome"
+      }
+    },
+    {
+      "text": "<answer>1+21=22</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "r4_shaped",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 0.015000000000000003,
+        "extracted": "1+21=22",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "shaped",
+        "syntax_valid": 1.0,
+        "numbers_valid": 0.0,
+        "evaluated_value": "22",
+        "declared_value": "22",
+        "equality_consistent": true,
+        "failure_reason": "wrong_number_multiset",
+        "reward_components": {
+          "outcome": 0.0,
+          "syntax": 0.010000000000000002,
+          "numbers": 0.0,
+          "validity": 0.0,
+          "format": 0.005000000000000001
+        },
+        "normalized_expression": "1+21",
+        "used_numbers": [
+          1,
+          21
+        ],
+        "r5_reward_profile": "r4_shaped"
+      }
+    },
+    {
+      "text": "<answer>1+21=22</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "agrpo_style_safe",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 0.2222222222222222,
+        "extracted": "1+21=22",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 1.0,
+        "numbers_valid": 0.0,
+        "evaluated_value": "22",
+        "declared_value": "22",
+        "equality_consistent": true,
+        "failure_reason": "wrong_number_multiset",
+        "reward_components": {
+          "outcome": 0.0,
+          "format_validity": 0.2222222222222222
+        },
+        "normalized_expression": "1+21",
+        "used_numbers": [
+          1,
+          21
+        ],
+        "r5_reward_profile": "agrpo_style_safe",
+        "agrpo_native_scale_reward": 0.6666666666666666,
+        "reward_normalization": "divide by 3: outcome coefficient = 1; format cap = 1/3",
+        "training_reward_correctness": 0.0,
+        "agrpo_reference_diagnostic": {
+          "raw_correctness": 0.0,
+          "raw_format": 0.6666666666666666,
+          "rhs_is_target": true,
+          "lhs_characters_valid": true,
+          "lhs_number_multiset_valid": false,
+          "has_equality": true,
+          "multiple_equalities": false,
+          "semantics": "AGRPO source logic within safe arithmetic domain; ignores RHS for correctness"
+        }
+      }
+    },
+    {
+      "text": "<answer>22=22</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "outcome",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 0.0,
+        "extracted": "22=22",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 0.0,
+        "numbers_valid": 0.0,
+        "evaluated_value": null,
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": "equation_requires_one_expression_and_one_scalar",
+        "reward_components": {
+          "outcome": 0.0,
+          "syntax": 0.0,
+          "numbers": 0.0,
+          "validity": 0.0,
+          "format": 0.0
+        },
+        "r5_reward_profile": "outcome"
+      }
+    },
+    {
+      "text": "<answer>22=22</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "r4_shaped",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 0.0,
+        "extracted": "22=22",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "shaped",
+        "syntax_valid": 0.0,
+        "numbers_valid": 0.0,
+        "evaluated_value": null,
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": "equation_requires_one_expression_and_one_scalar",
+        "reward_components": {
+          "outcome": 0.0,
+          "syntax": 0.0,
+          "numbers": 0.0,
+          "validity": 0.0,
+          "format": 0.0
+        },
+        "r5_reward_profile": "r4_shaped"
+      }
+    },
+    {
+      "text": "<answer>22=22</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "agrpo_style_safe",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 0.2222222222222222,
+        "extracted": "22=22",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 0.0,
+        "numbers_valid": 0.0,
+        "evaluated_value": null,
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": "equation_requires_one_expression_and_one_scalar",
+        "reward_components": {
+          "outcome": 0.0,
+          "format_validity": 0.2222222222222222
+        },
+        "r5_reward_profile": "agrpo_style_safe",
+        "agrpo_native_scale_reward": 0.6666666666666666,
+        "reward_normalization": "divide by 3: outcome coefficient = 1; format cap = 1/3",
+        "training_reward_correctness": 0.0,
+        "agrpo_reference_diagnostic": {
+          "raw_correctness": 0.0,
+          "raw_format": 0.6666666666666666,
+          "rhs_is_target": true,
+          "lhs_characters_valid": true,
+          "lhs_number_multiset_valid": false,
+          "has_equality": true,
+          "multiple_equalities": false,
+          "semantics": "AGRPO source logic within safe arithmetic domain; ignores RHS for correctness"
+        }
+      }
+    },
+    {
+      "text": "<answer>`68-41-5`</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "outcome",
+      "weight": 0.05,
+      "expected": {
+        "correct": 1.0,
+        "valid": 1.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 1.0,
+        "extracted": "`68-41-5`",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 1.0,
+        "numbers_valid": 1.0,
+        "evaluated_value": "22",
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": null,
+        "reward_components": {
+          "outcome": 1.0,
+          "syntax": 0.0,
+          "numbers": 0.0,
+          "validity": 0.0,
+          "format": 0.0
+        },
+        "normalized_expression": "68-41-5",
+        "used_numbers": [
+          68,
+          41,
+          5
+        ],
+        "r5_reward_profile": "outcome"
+      }
+    },
+    {
+      "text": "<answer>`68-41-5`</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "r4_shaped",
+      "weight": 0.05,
+      "expected": {
+        "correct": 1.0,
+        "valid": 1.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 1.05,
+        "extracted": "`68-41-5`",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "shaped",
+        "syntax_valid": 1.0,
+        "numbers_valid": 1.0,
+        "evaluated_value": "22",
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": null,
+        "reward_components": {
+          "outcome": 1.0,
+          "syntax": 0.010000000000000002,
+          "numbers": 0.015,
+          "validity": 0.020000000000000004,
+          "format": 0.005000000000000001
+        },
+        "normalized_expression": "68-41-5",
+        "used_numbers": [
+          68,
+          41,
+          5
+        ],
+        "r5_reward_profile": "r4_shaped"
+      }
+    },
+    {
+      "text": "<answer>`68-41-5`</answer>",
+      "task": {
+        "dataset": "countdown",
+        "id": "fixture",
+        "numbers": [
+          5,
+          41,
+          68
+        ],
+        "target": 22
+      },
+      "profile": "agrpo_style_safe",
+      "weight": 0.05,
+      "expected": {
+        "correct": 1.0,
+        "valid": 1.0,
+        "formatted": 1.0,
+        "answer_tagged": 1.0,
+        "reward": 0.0,
+        "extracted": "`68-41-5`",
+        "extraction_source": "answer_tag",
+        "trailing_text": false,
+        "parser_version": "answer_v4",
+        "reward_profile": "outcome",
+        "syntax_valid": 1.0,
+        "numbers_valid": 1.0,
+        "evaluated_value": "22",
+        "declared_value": null,
+        "equality_consistent": null,
+        "failure_reason": null,
+        "reward_components": {
+          "outcome": 0.0,
+          "format_validity": 0.0
+        },
+        "normalized_expression": "68-41-5",
+        "used_numbers": [
+          68,
+          41,
+          5
+        ],
+        "r5_reward_profile": "agrpo_style_safe",
+        "agrpo_native_scale_reward": 0.0,
+        "reward_normalization": "divide by 3: outcome coefficient = 1; format cap = 1/3",
+        "training_reward_correctness": 0.0,
+        "agrpo_reference_diagnostic": {
+          "raw_correctness": 0.0,
+          "raw_format": 0.0,
+          "rhs_is_target": false,
+          "lhs_characters_valid": false,
+          "lhs_number_multiset_valid": false,
+          "has_equality": false,
+          "multiple_equalities": false,
+          "semantics": "AGRPO source logic within safe arithmetic domain; ignores RHS for correctness"
+        }
+      }
+    },
+    {
+      "text": "<answer>1200</answer>",
+      "task": {
+        "dataset": "gsm8k",
+        "answer": "1,200.00"
+      },
+      "profile": "outcome",
+      "weight": 0.05,
+      "expected": {
+        "correct": 1.0,
+        "valid": 1.0,
+        "formatted": 1.0,
+        "reward": 1.0,
+        "extracted": "1200",
+        "r5_reward_profile": "outcome"
+      }
+    },
+    {
+      "text": "<answer>1200</answer>",
+      "task": {
+        "dataset": "gsm8k",
+        "answer": "1,200.00"
+      },
+      "profile": "r4_shaped",
+      "weight": 0.05,
+      "expected": {
+        "correct": 1.0,
+        "valid": 1.0,
+        "formatted": 1.0,
+        "reward": 1.05,
+        "extracted": "1200",
+        "r5_reward_profile": "r4_shaped"
+      }
+    },
+    {
+      "text": "<answer>1</answer>",
+      "task": {
+        "dataset": "gsm8k",
+        "answer": "1,200.00"
+      },
+      "profile": "outcome",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 1.0,
+        "formatted": 1.0,
+        "reward": 0.0,
+        "extracted": "1",
+        "r5_reward_profile": "outcome"
+      }
+    },
+    {
+      "text": "<answer>1</answer>",
+      "task": {
+        "dataset": "gsm8k",
+        "answer": "1,200.00"
+      },
+      "profile": "r4_shaped",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 1.0,
+        "formatted": 1.0,
+        "reward": 0.05,
+        "extracted": "1",
+        "r5_reward_profile": "r4_shaped"
+      }
+    },
+    {
+      "text": "1200",
+      "task": {
+        "dataset": "gsm8k",
+        "answer": "1,200.00"
+      },
+      "profile": "outcome",
+      "weight": 0.05,
+      "expected": {
+        "correct": 1.0,
+        "valid": 1.0,
+        "formatted": 0.0,
+        "reward": 1.0,
+        "extracted": "1200",
+        "r5_reward_profile": "outcome"
+      }
+    },
+    {
+      "text": "1200",
+      "task": {
+        "dataset": "gsm8k",
+        "answer": "1,200.00"
+      },
+      "profile": "r4_shaped",
+      "weight": 0.05,
+      "expected": {
+        "correct": 1.0,
+        "valid": 1.0,
+        "formatted": 0.0,
+        "reward": 1.025,
+        "extracted": "1200",
+        "r5_reward_profile": "r4_shaped"
+      }
+    },
+    {
+      "text": "Reasoning\n#### 1,200",
+      "task": {
+        "dataset": "gsm8k",
+        "answer": "1,200.00"
+      },
+      "profile": "outcome",
+      "weight": 0.05,
+      "expected": {
+        "correct": 1.0,
+        "valid": 1.0,
+        "formatted": 0.0,
+        "reward": 1.0,
+        "extracted": "1,200",
+        "r5_reward_profile": "outcome"
+      }
+    },
+    {
+      "text": "Reasoning\n#### 1,200",
+      "task": {
+        "dataset": "gsm8k",
+        "answer": "1,200.00"
+      },
+      "profile": "r4_shaped",
+      "weight": 0.05,
+      "expected": {
+        "correct": 1.0,
+        "valid": 1.0,
+        "formatted": 0.0,
+        "reward": 1.025,
+        "extracted": "1,200",
+        "r5_reward_profile": "r4_shaped"
+      }
+    },
+    {
+      "text": "<answer>1200</answer> trailing",
+      "task": {
+        "dataset": "gsm8k",
+        "answer": "1,200.00"
+      },
+      "profile": "outcome",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 0.0,
+        "reward": 0.0,
+        "extracted": null,
+        "r5_reward_profile": "outcome"
+      }
+    },
+    {
+      "text": "<answer>1200</answer> trailing",
+      "task": {
+        "dataset": "gsm8k",
+        "answer": "1,200.00"
+      },
+      "profile": "r4_shaped",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 0.0,
+        "reward": 0.0,
+        "extracted": null,
+        "r5_reward_profile": "r4_shaped"
+      }
+    },
+    {
+      "text": "\\boxed{1,200.00}",
+      "task": {
+        "dataset": "gsm8k",
+        "answer": "1,200.00"
+      },
+      "profile": "outcome",
+      "weight": 0.05,
+      "expected": {
+        "correct": 1.0,
+        "valid": 1.0,
+        "formatted": 0.0,
+        "reward": 1.0,
+        "extracted": "1,200.00",
+        "r5_reward_profile": "outcome"
+      }
+    },
+    {
+      "text": "\\boxed{1,200.00}",
+      "task": {
+        "dataset": "gsm8k",
+        "answer": "1,200.00"
+      },
+      "profile": "r4_shaped",
+      "weight": 0.05,
+      "expected": {
+        "correct": 1.0,
+        "valid": 1.0,
+        "formatted": 0.0,
+        "reward": 1.025,
+        "extracted": "1,200.00",
+        "r5_reward_profile": "r4_shaped"
+      }
+    },
+    {
+      "text": "<answer>1200</answer><answer>1</answer>",
+      "task": {
+        "dataset": "gsm8k",
+        "answer": "1,200.00"
+      },
+      "profile": "outcome",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 0.0,
+        "reward": 0.0,
+        "extracted": null,
+        "r5_reward_profile": "outcome"
+      }
+    },
+    {
+      "text": "<answer>1200</answer><answer>1</answer>",
+      "task": {
+        "dataset": "gsm8k",
+        "answer": "1,200.00"
+      },
+      "profile": "r4_shaped",
+      "weight": 0.05,
+      "expected": {
+        "correct": 0.0,
+        "valid": 0.0,
+        "formatted": 0.0,
+        "reward": 0.0,
+        "extracted": null,
+        "r5_reward_profile": "r4_shaped"
+      }
+    }
+  ]
+}

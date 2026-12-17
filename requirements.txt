@@ -1,0 +1,8 @@
+# Install CUDA-enabled PyTorch separately; never replace it with a CPU wheel.
+transformers==4.49.0
+accelerate==1.4.0
+huggingface-hub==0.30.2
+datasets==3.5.0
+safetensors>=0.5,<0.6
+numpy>=1.26,<3
+pytest>=8,<10

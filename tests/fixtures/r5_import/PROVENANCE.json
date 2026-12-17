@@ -1,0 +1,16 @@
+{
+  "source_archive": "Idea1_R5_B_AGRPO_1000(1).zip",
+  "source_archive_sha256": "7b11766944fdf4e693b1f38145d3089663b96151f94aa58bd262d159ce6af2e0",
+  "source": "Unmodified downloaded R5 training.loop.train, two actual AdamW updates",
+  "model": "R5 tests.helpers.Tiny and Tok; SYNTHETIC_ONLY; CPU",
+  "reference": "R5 frozen-checkpoint rollout seeds 119/120/121, full A/B LoRA gradients, fixed validation; original R5 paired probe statistics/directions and all efficiency gradient vectors",
+  "files": {
+    "data/manifest.json": "3aa6e75831f142c06de2fea1eb37b531d6fdd6308431f07d8084f94a3835ca94",
+    "data/test.jsonl": "ecf2ae9aa0d65cc2430b7c418194abd9b72f8e3fe264fffe4e3ec1491d44f206",
+    "data/train.jsonl": "a93e1d5de685469db6d701e75a16f84a49bad25418fcf254d458a0e3e9439dec",
+    "data/validation.jsonl": "ca59270d209ec3e80eaeef73c3e7816fc955dca9ab5fd673a23483733c01d9c4",
+    "reference.pt": "9388c8647b487d8f283a22118658368fa2e3750e585ce0e0804ca4f62a4d83e4",
+    "run/checkpoints/latest.pt": "c2d0033f62711ee9c79cf5293c70846a122256bfe1eaec29463c8b2146a66864",
+    "run/resolved_config.json": "d57fc3b94f298bb6eb84241bd16706a4529eedac5aa07b820fbb141b2cd204a4"
+  }
+}

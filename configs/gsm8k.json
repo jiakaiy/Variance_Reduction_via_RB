@@ -1,0 +1,4 @@
+{
+  "dataset": "gsm8k",
+  "max_completion_length": 256
+}

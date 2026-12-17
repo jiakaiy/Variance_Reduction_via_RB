@@ -1,0 +1,18 @@
+{
+  "dataset": "countdown",
+  "arm": "B",
+  "max_completion_length": 256,
+  "block_length": 32,
+  "temperature": 0.7,
+  "max_steps": 6000,
+  "eval_steps": 100,
+  "num_eval_tasks": 128,
+  "num_eval_generations": 1,
+  "prompt_template": "agrpo_adapted",
+  "eval_seed": 20261102,
+  "session_walltime_seconds": 28800,
+  "wandb_entity": "jiakaiy",
+  "wandb_name": "B_AGRPO_6000_simplified",
+  "wandb_mode": "online",
+  "reward_function": "agrpo_style_safe"
+}

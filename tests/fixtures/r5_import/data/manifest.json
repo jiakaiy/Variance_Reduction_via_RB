@@ -1,0 +1,20 @@
+{
+  "source": {
+    "type": "SYNTHETIC_TEST_ONLY"
+  },
+  "splits": {
+    "train": {
+      "count": 5,
+      "sha256": "a93e1d5de685469db6d701e75a16f84a49bad25418fcf254d458a0e3e9439dec"
+    },
+    "validation": {
+      "count": 2,
+      "sha256": "ca59270d209ec3e80eaeef73c3e7816fc955dca9ab5fd673a23483733c01d9c4"
+    },
+    "test": {
+      "count": 2,
+      "sha256": "ecf2ae9aa0d65cc2430b7c418194abd9b72f8e3fe264fffe4e3ec1491d44f206"
+    }
+  },
+  "test_policy": "sealed for fitting and selection; only explicit final selection lock permits evaluation"
+}

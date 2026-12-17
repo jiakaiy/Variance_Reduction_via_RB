@@ -1,0 +1,5 @@
+{"dataset": "gsm8k", "id": "0", "question": "Synthetic fixture 0, not real benchmark", "answer": "1", "difficulty_proxy": "synthetic"}
+{"dataset": "gsm8k", "id": "1", "question": "Synthetic fixture 1, not real benchmark", "answer": "1", "difficulty_proxy": "synthetic"}
+{"dataset": "gsm8k", "id": "2", "question": "Synthetic fixture 2, not real benchmark", "answer": "1", "difficulty_proxy": "synthetic"}
+{"dataset": "gsm8k", "id": "3", "question": "Synthetic fixture 3, not real benchmark", "answer": "1", "difficulty_proxy": "synthetic"}
+{"dataset": "gsm8k", "id": "4", "question": "Synthetic fixture 4, not real benchmark", "answer": "1", "difficulty_proxy": "synthetic"}

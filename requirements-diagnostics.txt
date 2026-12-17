@@ -1,0 +1,3 @@
+# Optional: only needed for `diagnose.py report --plots`.
+# Core capture/local/efficiency commands use the existing working dependencies.
+matplotlib>=3.7,<4
